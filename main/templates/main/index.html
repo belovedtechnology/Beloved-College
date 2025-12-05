@@ -1,0 +1,11 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="text-center py-5">
+  <img src="{% static 'images/logo.png' %}" alt="Beloved College Logo" class="mb-3" width="100">
+  <h1 class="fw-bold">Welcome to Beloved College</h1>
+  <p class="lead text-muted">"Knowledge for All Nations"</p>
+  <a href="/about/" class="btn btn-primary mt-3">Learn More</a>
+</div>
+{% endblock %}

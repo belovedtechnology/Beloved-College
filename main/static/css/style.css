@@ -1,0 +1,67 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+}
+
+footer {
+  font-size: 0.9rem;
+}
+
+.card-img-top {
+    transition: transform 0.3s;
+}
+.card-img-top:hover {
+    transform: scale(1.05);
+}
+
+.lead {
+    font-size: 1.1rem;
+}
+
+img.img-fluid {
+    max-height: 300px;
+    object-fit: cover;
+}
+
+/* Carousel controls contrast */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+    padding: 20px; /* make the icon bigger */
+    border-radius: 50%; /* circular background */
+}
+
+/* Optional: darken caption background for better readability */
+.carousel-caption {
+    background-color: rgba(0, 0, 0, 0.4); /* semi-transparent black */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Navbar gradient */
+.navbar {
+    background: linear-gradient(90deg, #0056b3, #00aaff);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #0056b3, #00aaff);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Carousel captions */
+.carousel-caption h5, .carousel-caption p {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}

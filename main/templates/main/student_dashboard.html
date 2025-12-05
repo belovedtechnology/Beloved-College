@@ -1,0 +1,64 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+
+    <h2 class="text-center mb-4">👨‍🎓 Student Dashboard</h2>
+    <ul>
+        <li><a href="{% url 'assignment_list' %}">View Assignments</a></li>
+        <li><a href="{% url 'assessment_list' %}">View Assessments</a></li>
+        <li><a href="{% url 'student_logout' %}">Logout</a></li>
+    </ul>
+    <div class="card p-4 mb-4 shadow">
+        <h4>Welcome, {{ profile.full_name }}</h4>
+        <p><strong>Student ID:</strong> {{ profile.student_id }}</p>
+    </div>
+
+    <!-- Assignments -->
+    <div class="card shadow p-4 mb-4">
+        <h4 class="mb-3">📘 Assignments</h4>
+        {% if assignments %}
+            <ul class="list-group">
+                {% for assign in assignments %}
+                <li class="list-group-item">
+                    <strong>{{ assign.course }}</strong> — {{ assign.title }}  
+                    <br>
+                    <small class="text-muted">Due: {{ assign.due_date }}</small>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">No assignments yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Assessments -->
+    <div class="card shadow p-4">
+        <h4 class="mb-3">📊 Assessments</h4>
+        {% if assessments %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Score</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in assessments %}
+                    <tr>
+                        <td>{{ a.course }}</td>
+                        <td>{{ a.score }}</td>
+                        <td>{{ a.remarks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">No assessments yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

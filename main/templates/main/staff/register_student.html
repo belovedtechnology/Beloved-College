@@ -1,0 +1,25 @@
+{% extends 'staff/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Register New Student</h2>
+
+    {% if msg %}
+        <div class="alert alert-success">{{ msg }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Register Student</button>
+    </form>
+
+    {% if student_info %}
+        <hr>
+        <h4>Student Details:</h4>
+        <p><strong>Username:</strong> {{ student_info.username }}</p>
+        <p><strong>Student ID:</strong> {{ student_info.student_id }}</p>
+        <p><strong>Default Password:</strong> {{ student_info.password }}</p>
+    {% endif %}
+</div>
+{% endblock %}

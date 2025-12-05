@@ -1,0 +1,29 @@
+{% extends 'main/layout.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">👩‍🏫 Staff Dashboard</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'post_assignment' %}" class="btn btn-primary btn-lg w-100">Post Assignment</a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a href="{% url 'post_assessment' %}" class="btn btn-success btn-lg w-100">Post Assessment</a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2>Staff Dashboard</h2>
+    <ul>
+        <li><a href="{% url 'register_staff' %}">Register Staff</a></li>
+        <li><a href="{% url 'register_student' %}">Register Student</a></li>
+        <li><a href="{% url 'view_all_students' %}">View All Students</a></li>
+        <li><a href="{% url 'view_all_staff' %}">View All Staff</a></li>
+        <li><a href="{% url 'post_assignment' %}">Post Assignment</a></li>
+        <li><a href="{% url 'post_assessment' %}">Post Assessment</a></li>
+        <li><a href="{% url 'staff_logout' %}">Logout</a></li>
+    </ul>
+</div>
+{% endblock %}

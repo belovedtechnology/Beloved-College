@@ -1,0 +1,11 @@
+{% extends 'main/layout.html' %}
+
+{% block content %}
+<h2>Welcome, {{ request.user.studentprofile.student_name }}!</h2>
+
+<p>Your Student ID: {{ request.user.studentprofile.student_id }}</p>
+
+<a class="btn btn-primary" href="{% url 'student_assignments' %}">View Assignments</a>
+<a class="btn btn-info" href="{% url 'student_assessments' %}">View Assessments</a>
+
+{% endblock %}

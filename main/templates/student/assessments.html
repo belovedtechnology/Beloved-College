@@ -1,0 +1,28 @@
+{% extends 'main/layout.html' %}
+
+{% block content %}
+<h2>Your Assessment Results</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Score</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in assessments %}
+        <tr>
+            <td>{{ a.course }}</td>
+            <td>{{ a.score }}</td>
+            <td>{{ a.remarks }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No assessments yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

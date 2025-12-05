@@ -1,0 +1,54 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+
+<div class="container py-5">
+  <h2 class="fw-bold">Contact Us</h2>
+
+  <form id="contactForm" class="mt-4">
+    <div class="mb-3">
+      <label>Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Message</label>
+      <textarea name="message" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4">Send</button>
+  </form>
+
+  <div id="successAlert" class="alert alert-success mt-3 d-none">
+    Message sent successfully!
+  </div>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let formData = new FormData(this);
+
+  fetch("{% url 'contact' %}", {
+    method: "POST",
+    body: formData,
+    headers: {
+      "X-Requested-With": "XMLHttpRequest"
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === "success") {
+      document.getElementById("successAlert").classList.remove("d-none");
+      this.reset();
+    }
+  });
+});
+</script>
+
+{% endblock %}

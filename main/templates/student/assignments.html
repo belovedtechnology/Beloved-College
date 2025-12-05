@@ -1,0 +1,17 @@
+{% extends 'main/layout.html' %}
+
+{% block content %}
+<h2>Your Assignments</h2>
+
+<ul>
+    {% for a in assignments %}
+    <li>
+        <b>{{ a.title }}</b> — {{ a.description }} <br>
+        <i>{{ a.date_posted }}</i>
+    </li>
+    {% empty %}
+    <p>No assignments available.</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}
